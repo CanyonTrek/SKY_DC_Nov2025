@@ -5,6 +5,7 @@
 """ 
     DocString
 """
+import sys
 #             0        1         2       3         4         5          6
 students = ['eric', 'daniel', 'nisha', 'ajie', 'tihomir', 'tobias', 'bertwin']
 
@@ -28,3 +29,13 @@ for (idx, name) in enumerate(students):
         print(name.title(), end="\n")
         students[idx] = name.title()
 print("Students =", students)
+
+
+print("Done")
+try:
+    sys.exit(66) # Explicit EXIT from program with ERROR CODE (0=success, 1-255=error code)
+except SystemExit:
+    print("Exiting program..")
+    sys.exit(0)
+
+# sys.exit("Goodbye") # Explicit EXIT from program with EXPR (sent to stderr, and exit=1)
