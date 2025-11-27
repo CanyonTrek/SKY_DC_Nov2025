@@ -3,13 +3,20 @@
 # Description: This script will demo HOWTO do define a VARIADIC
 # user function that allows VARIABLE number of parameters
 """
-    DocString
+    Search program with functions to search for a Regular Expressions
+    in one or more files
 """
 import re
 
 # Example of a VARIADIC function that allows variable
 # number of parameters - captured in a TUPLE!
 def search_pattern(pattern=r"^.{19}$", *files):
+    """
+
+    :param pattern: str
+    :param files: tuple
+    :return: int - num of lines matched
+    """
     lines = 0
     for file in files:
         fh_in = open(file, mode="rt")
