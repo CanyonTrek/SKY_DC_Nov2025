@@ -4,26 +4,18 @@
 """ 
     Tank Class - for a game
 """
+import app.vehicle as vehicle
 
-class Tank:
+class Tank(vehicle.Vehicle):
     # 2 Components = Attributes/Data + Behaviour/Methods
     def __init__(self, country, model):
-        self.country = country
-        self.model = model
-        self._speed = 0
+        vehicle.Vehicle.__init__(self, country, model)
         self._direction = 0
         self._location = {'x':0, 'y':0, 'z':0}
         self._health = 100
         self._shells = 20
         # No EXPLICIT return as called IMPLICITLY/Auto
 
-    def accel(self, increase):
-        self._speed += increase
-        return None
-
-    def decel(self, decrease):
-        self._speed -= decrease
-        return None
 
     def rotate_left(self, degrees):
         self._direction -= degrees % 360
@@ -41,3 +33,35 @@ class Tank:
         self._health -= damage
         return None
 
+    # Create some SPECIAL METHODS
+    # Example of OPERATOR overloading
+    def __add__(self, other):
+        return self._health + other._health
+
+    # Example of DUCK TYPING - Tank can now QUACK like a str!
+    def __str__(self):
+        return f"Model={self.model}, speed={self._speed}, health={self._health}"
+
+    # Example of GETTER and SETTER methods
+    def get_health(self):
+        return self._health
+
+    def set_health(self, new_health):
+        self._health = new_health
+        return None
+
+    # Creates ONE VARIABLE name interface to getter and setter
+    # tank_health = property(get_health, set_health)
+
+    @property
+    def tank_health(self):
+        return self._health
+
+    @tank_health.setter
+    def tank_health(self, new_health):
+        self._health = new_health
+        return None
+
+    def __del__(self):
+        print("Boom..boom..boom")
+        return None
